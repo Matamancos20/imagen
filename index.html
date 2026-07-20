@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lienzo Interactivo - Fundamentos de la Integral Definida</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome para iconografía -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- KaTeX para renderizado de fórmulas matemáticas de alta calidad -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0b0f19;
+            color: #f1f5f9;
+        }
+
+        .mono-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Efecto de resplandor para los botones de la imagen */
+        .glow-cyan:hover, .glow-cyan.active-button {
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.45);
+            border-color: #06b6d4;
+            transform: scale(1.03);
+        }
+        .glow-indigo:hover, .glow-indigo.active-button {
+            box-shadow: 0 0 25px rgba(99, 102, 241, 0.45);
+            border-color: #6366f1;
+            transform: scale(1.03);
+        }
+        .glow-emerald:hover, .glow-emerald.active-button {
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.45);
+            border-color: #10b981;
+            transform: scale(1.03);
+        }
+        .glow-rose:hover, .glow-rose.active-button {
+            box-shadow: 0 0 25px rgba(244, 63, 94, 0.45);
+            border-color: #f43f5e;
+            transform: scale(1.03);
+        }
+
+        /* Animación de pulso para los marcadores de la imagen */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.9); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.5; }
+            100% { transform: scale(1.4); opacity: 0; }
+        }
+
+        .hotspot-pulse::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 9999px;
+            background-color: inherit;
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.610, 0.355, 1) infinite;
+            top: 0;
+            left: 0;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between py-6 px-4 sm:px-6 lg:px-8">
+
+    <!-- CONTENEDOR DE LA INFOGRAFÍA Y EL DETALLE -->
+    <main class="max-w-6xl w-full mx-auto space-y-8 my-auto">
+        
+        <!-- TÍTULO MINIMALISTA DEL LIENZO -->
+        <div class="text-center space-y-2">
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+                Lienzo de la Integral Definida
+            </h1>
+            <p class="text-slate-400 text-sm max-w-xl mx-auto">
+                Haz clic en cualquiera de los cuatro botones interactivos de la imagen técnica para examinar su teoría matemática, fórmulas de precisión y comportamiento gráfico.
+            </p>
+        </div>
+
+        <!-- 1. LA IMAGEN INTERACTIVA (Lienzo Central de Ingeniería) -->
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-6 shadow-2xl relative overflow-hidden">
+            <!-- Patrón de fondo geométrico cuadriculado -->
+            <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(#38bdf8 1px, transparent 1px); background-size: 20px 20px;"></div>
+            
+            <div class="relative w-full rounded-2xl bg-slate-950/90 border border-slate-800 p-4 sm:p-6 flex flex-col items-center">
+                
+                <!-- Diagrama con conectores conceptuales y hotspots -->
+                <div class="relative w-full min-h-[340px] md:min-h-[440px] flex items-center justify-center">
+                    
+                    <!-- SVG con líneas de flujo científico que conectan los botones -->
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1000 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Líneas curvas de unión de conceptos -->
+                        <path d="M 250 140 Q 500 60 750 140" stroke="url(#flow-gradient-1)" stroke-width="3" stroke-dasharray="6 6" opacity="0.5"/>
+                        <path d="M 250 360 Q 500 440 750 360" stroke="url(#flow-gradient-2)" stroke-width="3" stroke-dasharray="6 6" opacity="0.5"/>
+                        <path d="M 250 140 L 250 360" stroke="#6366f1" stroke-width="2" opacity="0.3"/>
+                        <path d="M 750 140 L 750 360" stroke="#f43f5e" stroke-width="2" opacity="0.3"/>
+                        
+                        <defs>
+                            <linearGradient id="flow-gradient-1" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#06b6d4" />
+                                <stop offset="100%" stop-color="#6366f1" />
+                            </linearGradient>
+                            <linearGradient id="flow-gradient-2" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#10b981" />
+                                <stop offset="100%" stop-color="#f43f5e" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+
+                    <!-- Símbolo Matemático Central de Acumulación -->
+                    <div class="absolute z-10 bg-slate-950/95 border-2 border-slate-800 px-6 py-4 rounded-2xl shadow-2xl text-center">
+                        <span class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-rose-400">
+                            $$\int_{a}^{b} f(x) \, dx$$
+                        </span>
+                        <p class="text-[9px] uppercase tracking-widest text-slate-500 font-bold mt-1">Cálculo Integral</p>
+                    </div>
+
+                    <!-- BOTÓN INTERACTIVO 1: SUMAS DE RIEMANN (Superior Izquierda) -->
+                    <div class="absolute top-[3%] left-[1%] sm:top-[6%] sm:left-[5%] md:top-[10%] md:left-[8%] z-20">
+                        <button onclick="showTopic('riemann')" id="btn-riemann" class="group relative flex flex-col items-center bg-slate-900 border-2 border-slate-800 p-4 rounded-3xl transition-all duration-300 w-44 sm:w-52 text-center shadow-md glow-cyan">
+                            <!-- Marcador numérico pulsante -->
+                            <span class="absolute -top-1 -right-1 flex h-5 w-5">
+                                <span class="hotspot-pulse absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-5 w-5 bg-cyan-500 border border-white text-[10px] text-white font-bold items-center justify-center">1</span>
+                            </span>
+                            
+                            <!-- Gráfica en Miniatura -->
+                            <div class="w-28 h-16 mb-2 rounded-xl bg-slate-950/95 p-1 flex items-center justify-center overflow-hidden border border-slate-800">
+                                <svg viewBox="0 0 100 60" fill="none" class="w-full h-full text-cyan-400" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="15" y="25" width="12" height="25" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="0.8"/>
+                                    <rect x="27" y="18" width="12" height="32" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="0.8"/>
+                                    <rect x="39" y="28" width="12" height="22" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="0.8"/>
+                                    <rect x="51" y="14" width="12" height="36" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="0.8"/>
+                                    <rect x="63" y="20" width="12" height="30" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="0.8"/>
+                                    <path d="M5 35C25 15 65 40 95 10" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="2 2"/>
+                                </svg>
+                            </div>
+                            <span class="text-xs font-extrabold text-white group-hover:text-cyan-400 uppercase tracking-wider transition-colors">1. Sumas de Riemann</span>
+                            <span class="text-[9px] text-slate-400 mt-0.5">Partición e intervalos</span>
+                        </button>
+                    </div>
+
+                    <!-- BOTÓN INTERACTIVO 2: CONCEPTO DE INTEGRAL DEFINIDA (Superior Derecha) -->
+                    <div class="absolute top-[3%] right-[1%] sm:top-[6%] sm:right-[5%] md:top-[10%] md:right-[8%] z-20">
+                        <button onclick="showTopic('integral')" id="btn-integral" class="group relative flex flex-col items-center bg-slate-900 border-2 border-slate-800 p-4 rounded-3xl transition-all duration-300 w-44 sm:w-52 text-center shadow-md glow-indigo">
+                            <span class="absolute -top-1 -right-1 flex h-5 w-5">
+                                <span class="hotspot-pulse absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-5 w-5 bg-indigo-500 border border-white text-[10px] text-white font-bold items-center justify-center">2</span>
+                            </span>
+                            
+                            <div class="w-28 h-16 mb-2 rounded-xl bg-slate-950/95 p-1 flex items-center justify-center overflow-hidden border border-slate-800">
+                                <svg viewBox="0 0 100 60" fill="none" class="w-full h-full text-indigo-400" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M 25 45 Q 50 15 75 45 Z" fill="currentColor" fill-opacity="0.25" stroke="none"/>
+                                    <path d="M 15 45 Q 50 15 85 45" stroke="currentColor" stroke-width="2"/>
+                                    <text x="47" y="34" fill="currentColor" font-weight="bold" font-size="9">A</text>
+                                </svg>
+                            </div>
+                            <span class="text-xs font-extrabold text-white group-hover:text-indigo-400 uppercase tracking-wider transition-colors">2. Integral Definida</span>
+                            <span class="text-[9px] text-slate-400 mt-0.5">Límite continuo exacto</span>
+                        </button>
+                    </div>
+
+                    <!-- BOTÓN INTERACTIVO 3: PROPIEDADES DE LA INTEGRAL (Inferior Izquierda) -->
+                    <div class="absolute bottom-[3%] left-[1%] sm:bottom-[6%] sm:left-[5%] md:bottom-[10%] md:left-[8%] z-20">
+                        <button onclick="showTopic('propiedades')" id="btn-propiedades" class="group relative flex flex-col items-center bg-slate-900 border-2 border-slate-800 p-4 rounded-3xl transition-all duration-300 w-44 sm:w-52 text-center shadow-md glow-emerald">
+                            <span class="absolute -top-1 -right-1 flex h-5 w-5">
+                                <span class="hotspot-pulse absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-5 w-5 bg-emerald-500 border border-white text-[10px] text-white font-bold items-center justify-center">3</span>
+                            </span>
+                            
+                            <div class="w-28 h-16 mb-2 rounded-xl bg-slate-950/95 p-1 flex items-center justify-center overflow-hidden border border-slate-800">
+                                <svg viewBox="0 0 100 60" fill="none" class="w-full h-full text-emerald-400" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M10 45H90" stroke="currentColor" stroke-width="1"/>
+                                    <rect x="25" y="20" width="22" height="25" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="0.8"/>
+                                    <rect x="47" y="12" width="28" height="33" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="0.8"/>
+                                    <text x="32" y="34" fill="currentColor" font-size="7">A₁</text>
+                                    <text x="56" y="30" fill="currentColor" font-size="7">A₂</text>
+                                </svg>
+                            </div>
+                            <span class="text-xs font-extrabold text-white group-hover:text-emerald-400 uppercase tracking-wider transition-colors">3. Propiedades</span>
+                            <span class="text-[9px] text-slate-400 mt-0.5">Operaciones lineales</span>
+                        </button>
+                    </div>
+
+                    <!-- BOTÓN INTERACTIVO 4: TEOREMA FUNDAMENTAL DEL CÁLCULO (Inferior Derecha) -->
+                    <div class="absolute bottom-[3%] right-[1%] sm:bottom-[6%] sm:right-[5%] md:bottom-[10%] md:right-[8%] z-20">
+                        <button onclick="showTopic('tfc')" id="btn-tfc" class="group relative flex flex-col items-center bg-slate-900 border-2 border-slate-800 p-4 rounded-3xl transition-all duration-300 w-44 sm:w-52 text-center shadow-md glow-rose">
+                            <span class="absolute -top-1 -right-1 flex h-5 w-5">
+                                <span class="hotspot-pulse absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-5 w-5 bg-rose-500 border border-white text-[10px] text-white font-bold items-center justify-center">4</span>
+                            </span>
+                            
+                            <div class="w-28 h-16 mb-2 rounded-xl bg-slate-950/95 p-1 flex items-center justify-center overflow-hidden border border-slate-800">
+                                <svg viewBox="0 0 100 60" fill="none" class="w-full h-full text-rose-400" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M15 45C30 40 50 18 85 12" stroke="currentColor" stroke-width="1.5"/>
+                                    <line x1="25" y1="45" x2="65" y2="10" stroke="#f59e0b" stroke-width="0.8" stroke-dasharray="2 2"/>
+                                    <circle cx="45" cy="27" r="2.5" fill="#f59e0b"/>
+                                </svg>
+                            </div>
+                            <span class="text-xs font-extrabold text-white group-hover:text-rose-400 uppercase tracking-wider transition-colors">4. T.F.C.</span>
+                            <span class="text-[9px] text-slate-400 mt-0.5">Simbiosis de operadores</span>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. PANEL DE DETALLE DE INFORMACIÓN (Desplegado abajo al presionar) -->
+        <section id="details-section" class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl transition-all duration-300">
+            <!-- Encabezado del Visor de Detalles -->
+            <div class="bg-slate-950 px-6 py-4 border-b border-slate-800/85 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <span id="topic-indicator" class="w-3.5 h-3.5 rounded-full bg-cyan-500"></span>
+                    <h3 id="topic-title" class="text-lg font-extrabold uppercase tracking-wider text-white">Sumas de Riemann</h3>
+                </div>
+                <span class="text-xs text-slate-400 bg-slate-900 border border-slate-800 px-3 py-1 rounded-full font-semibold">
+                    <i class="fa-solid fa-square-root-variable text-cyan-400 mr-1"></i> Análisis Riguroso
+                </span>
+            </div>
+
+            <!-- Contenido del Concepto -->
+            <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Explicación y Pasos -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="space-y-2">
+                        <h4 class="text-xs font-extrabold text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                            <i class="fa-solid fa-book-open text-cyan-400"></i> Definición Conceptual
+                        </h4>
+                        <p id="topic-desc" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Cargando descripción detallada...
+                        </p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h4 class="text-xs font-extrabold text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                            <i class="fa-solid fa-diagram-project text-cyan-400"></i> Desglose del Proceso Matemático
+                        </h4>
+                        <div id="topic-steps" class="bg-slate-950 border border-slate-800/70 rounded-2xl p-4 sm:p-5 space-y-3">
+                            <!-- Inserción de pasos por JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ecuación y Gráfica Explicativa -->
+                <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
+                    
+                    <!-- Formulación en KaTeX -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 text-center">
+                        <span class="text-[10px] font-black uppercase tracking-widest text-slate-500 mb-2 block text-left">Ecuación de Modelo</span>
+                        <div id="math-box" class="py-4 text-xl sm:text-2xl text-cyan-400 font-mono overflow-x-auto w-full flex items-center justify-center">
+                            <!-- KaTeX renderiza aquí -->
+                        </div>
+                    </div>
+
+                    <!-- Gráfico Vectorial Interactivo Completo -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 flex flex-col items-center">
+                        <span class="text-[10px] font-black uppercase tracking-widest text-slate-500 mb-2 block text-left w-full">Visualización Gráfica</span>
+                        <div id="graphic-box" class="w-full flex items-center justify-center p-2 bg-slate-900 rounded-xl border border-slate-800/60 min-h-[180px]">
+                            <!-- SVG renderizado aquí -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER MÍNIMO -->
+    <footer class="mt-8 text-center text-xs text-slate-600">
+        <p>Lienzo interactivo educativo sobre los fundamentos del Cálculo Integral.</p>
+    </footer>
+
+    <!-- LOGICA JAVASCRIPT -->
+    <script>
+        const THEMES_DATA = {
+            riemann: {
+                title: "Sumas de Riemann",
+                indicatorClass: "bg-cyan-500",
+                buttonId: "btn-riemann",
+                activeClass: "active-button border-cyan-400 shadow-cyan-500/20",
+                desc: "Es un método de integración numérica que permite aproximar el área bajo una curva dividiendo la región en rectángulos de base delgada. A medida que el número de rectángulos aumenta y su ancho tiende a cero, la suma de las áreas de estos rectángulos se aproxima al área real exacta de la integral.",
+                formula: "S_n = \\sum_{i=1}^{n} f(x_i^*) \\Delta x",
+                steps: [
+                    "<strong>Partición regular del intervalo:</strong> El intervalo cerrado $[a, b]$ se divide en $n$ partes iguales, de manera que la base de cada rectángulo es $\\Delta x = \\frac{b - a}{n}$.",
+                    "<strong>Punto de evaluación ($x_i^*$):</strong> Se elige un valor dentro de cada subintervalo para calcular la altura. Puede ser el extremo izquierdo, extremo derecho o el punto medio.",
+                    "<strong>Suma de superficies:</strong> Se calcula el área de cada rectángulo multiplicando la base por la altura: $A_i = f(x_i^*) \\cdot \\Delta x$, y se suman todos los resultados.",
+                    "<strong>Aproximación por exceso o defecto:</strong> Dependiendo del punto elegido para evaluar la altura, la suma puede quedar ligeramente por encima (exceso) o por debajo (defecto) de la curva."
+                ],
+                svg: `<svg viewBox="0 0 200 120" class="w-full h-full text-cyan-400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="10" y1="110" x2="190" y2="110" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="15" y1="110" x2="15" y2="10" stroke="#475569" stroke-width="1.5"/>
+                    <!-- Curva continua -->
+                    <path d="M 20 85 Q 80 45 180 25" stroke="#f43f5e" stroke-width="2" fill="none"/>
+                    <!-- Rectángulos de aproximación -->
+                    <rect x="25" y="77" width="25" height="33" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="0.8"/>
+                    <rect x="50" y="68" width="25" height="42" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="0.8"/>
+                    <rect x="75" y="55" width="25" height="55" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="0.8"/>
+                    <rect x="100" y="47" width="25" height="63" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="0.8"/>
+                    <rect x="125" y="41" width="25" height="69" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="0.8"/>
+                    <rect x="150" y="34" width="25" height="76" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="0.8"/>
+                    <text x="25" y="118" fill="#64748b" font-size="8">a</text>
+                    <text x="175" y="118" fill="#64748b" font-size="8">b</text>
+                </svg>`
+            },
+            integral: {
+                title: "Concepto de Integral Definida",
+                indicatorClass: "bg-indigo-500",
+                buttonId: "btn-integral",
+                activeClass: "active-button border-indigo-400 shadow-indigo-500/20",
+                desc: "Es el límite exacto de la suma de Riemann cuando el ancho de los rectángulos tiende a cero (lo que significa que el número de rectángulos tiende a infinito). Representa geométricamente el área neta exacta delimitada entre la gráfica de una función continua, el eje horizontal y las rectas límites verticales.",
+                formula: "\\int_{a}^{b} f(x) \\, dx = \\lim_{n \\to \\infty} \\sum_{i=1}^{n} f(x_i^*) \\Delta x",
+                steps: [
+                    "<strong>Paso al límite:</strong> Al refinar los subintervalos al infinito ($n \\to \\infty$), el error de aproximación se reduce a exactamente cero.",
+                    "<strong>Significado del signo $\\int$:</strong> Es una 'S' alargada que simboliza la suma continua de infinitos sumandos infinitesimalmente pequeños.",
+                    "<strong>El diferencial ($dx$):</strong> Representa una base infinitesimalmente estrecha que sustituye al término discreto de base $\\Delta x$.",
+                    "<strong>Interpretación de área neta:</strong> Las partes de la función situadas sobre el eje X suman área de valor positivo; las áreas por debajo restan valor."
+                ],
+                svg: `<svg viewBox="0 0 200 120" class="w-full h-full text-indigo-400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="10" y1="110" x2="190" y2="110" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="15" y1="110" x2="15" y2="10" stroke="#475569" stroke-width="1.5"/>
+                    <!-- Area sombreada sólida -->
+                    <path d="M 35 110 V 73 Q 80 43 165 28 V 110 Z" fill="currentColor" fill-opacity="0.25" stroke="none"/>
+                    <path d="M 20 80 Q 80 43 180 25" stroke="#10b981" stroke-width="2" fill="none"/>
+                    <line x1="35" y1="110" x2="35" y2="73" stroke="#94a3b8" stroke-dasharray="2 2"/>
+                    <line x1="165" y1="110" x2="165" y2="28" stroke="#94a3b8" stroke-dasharray="2 2"/>
+                    <text x="35" y="118" fill="#64748b" font-size="8">a</text>
+                    <text x="165" y="118" fill="#64748b" font-size="8">b</text>
+                </svg>`
+            },
+            propiedades: {
+                title: "Propiedades de la Integral Definida",
+                indicatorClass: "bg-emerald-500",
+                buttonId: "btn-propiedades",
+                activeClass: "active-button border-emerald-400 shadow-emerald-500/20",
+                desc: "Son leyes y teoremas algebraicos fundamentales que simplifican el cálculo de integrales complejas. Permiten fragmentar los intervalos, cambiar los extremos de integración, aislar constantes o sumar integrales continuas consecutivas.",
+                formula: "\\int_{a}^{b} f(x)\\,dx = \\int_{a}^{c} f(x)\\,dx + \\int_{c}^{b} f(x)\\,dx",
+                steps: [
+                    "<strong>Linealidad de constantes:</strong> Las constantes multiplicativas pueden extraerse fuera del signo de integración: $\\int k\\cdot f(x)dx = k\\int f(x)dx$.",
+                    "<strong>Aditividad del intervalo:</strong> Si una constante $c$ está entre $a$ y $b$, la integral de la curva completa puede calcularse como la suma de las dos áreas adyacentes.",
+                    "<strong>Inversión de límites:</strong> Cambiar el orden de los extremos superior e inferior altera el sentido algebraico, invirtiendo el signo final: $\\int_{b}^{a} f(x)dx = -\\int_{a}^{b} f(x)dx$.",
+                    "<strong>Límites idénticos:</strong> Si los límites coinciden, no se define un ancho o base real de área, por lo tanto la integral vale cero: $\\int_{a}^{a} f(x)dx = 0$."
+                ],
+                svg: `<svg viewBox="0 0 200 120" class="w-full h-full text-emerald-400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="10" y1="110" x2="190" y2="110" stroke="#475569" stroke-width="1.5"/>
+                    <path d="M 30 110 V 78 Q 60 63 100 73 V 110 Z" fill="currentColor" fill-opacity="0.12"/>
+                    <path d="M 100 110 V 73 Q 135 78 170 43 V 110 Z" fill="currentColor" fill-opacity="0.32"/>
+                    <path d="M 20 83 Q 60 63 100 73 Q 135 78 180 38" stroke="#f59e0b" stroke-width="2" fill="none"/>
+                    <line x1="100" y1="110" x2="100" y2="73" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+                    <text x="30" y="118" fill="#64748b" font-size="8">a</text>
+                    <text x="100" y="118" fill="#06b6d4" font-size="8">c</text>
+                    <text x="170" y="118" fill="#64748b" font-size="8">b</text>
+                </svg>`
+            },
+            tfc: {
+                title: "Teorema Fundamental del Cálculo",
+                indicatorClass: "bg-rose-500",
+                buttonId: "btn-tfc",
+                activeClass: "active-button border-rose-400 shadow-rose-500/20",
+                desc: "Es el pilar fundamental que une de manera simétrica e inversa la diferenciación (derivadas) con la integración. Establece que la derivada de la función área acumulada es igual a la función original, y aporta un método directo para calcular integrales definidas evaluando antiderivadas en los límites de integración.",
+                formula: "\\int_{a}^{b} f(x)\\,dx = F(b) - F(a) \\quad [donde \\ F'(x) = f(x)]",
+                steps: [
+                    "<strong>Primera Parte (TFC 1):</strong> Garantiza que la derivación y la integración son procesos mutuamente inversos. La derivada de $\\int_{a}^{x} f(t)dt$ respecto a $x$ es $f(x)$.",
+                    "<strong>Segunda Parte (TFC 2):</strong> Permite resolver integrales exactas sin calcular límites infinitos de sumatorias, evaluando simplemente la antiderivada $F$ en los extremos: $F(b) - F(a)$.",
+                    "<strong>Evaluación analítica limpia:</strong> Elimina por completo los procesos iterativos numéricos complejos introduciendo la Regla de Barrow.",
+                    "<strong>Continuidad fundamental:</strong> Requiere estrictamente que la función evaluada $f(x)$ sea continua a lo largo de todo el intervalo cerrado $[a, b]$."
+                ],
+                svg: `<svg viewBox="0 0 200 120" class="w-full h-full text-rose-400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="10" y1="110" x2="190" y2="110" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="15" y1="110" x2="15" y2="10" stroke="#475569" stroke-width="1.5"/>
+                    <path d="M 25 102 Q 80 82 170 32" stroke="currentColor" stroke-width="2" fill="none"/>
+                    <line x1="45" y1="110" x2="135" y2="20" stroke="#f59e0b" stroke-dasharray="2 2" stroke-width="1"/>
+                    <circle cx="90" cy="65" r="3" fill="#f59e0b"/>
+                    <text x="96" y="72" fill="currentColor" font-size="7">F'(x) = f(x)</text>
+                    <path d="M 30 110 V 99 Q 55 92 90 65 V 110 Z" fill="currentColor" fill-opacity="0.15"/>
+                    <text x="30" y="118" fill="#64748b" font-size="8">a</text>
+                    <text x="90" y="118" fill="#ec4899" font-size="8">x</text>
+                </svg>`
+            }
+        };
+
+        // Función para renderizar el contenido dinámico del lienzo
+        function showTopic(key) {
+            const data = THEMES_DATA[key];
+            if (!data) return;
+
+            // Restablecer estilos en todos los botones de la imagen
+            Object.keys(THEMES_DATA).forEach(k => {
+                const item = THEMES_DATA[k];
+                const btn = document.getElementById(item.buttonId);
+                btn.classList.remove('active-button', 'border-cyan-400', 'border-indigo-400', 'border-emerald-400', 'border-rose-400', 'shadow-cyan-500/20', 'shadow-indigo-500/20', 'shadow-emerald-500/20', 'shadow-rose-500/20');
+                btn.classList.add('border-slate-800');
+            });
+
+            // Activar visualmente el botón seleccionado en la imagen
+            const activeBtn = document.getElementById(data.buttonId);
+            activeBtn.classList.remove('border-slate-800');
+            activeBtn.classList.add('active-button');
+            if (key === 'riemann') activeBtn.classList.add('border-cyan-400', 'shadow-cyan-500/20');
+            if (key === 'integral') activeBtn.classList.add('border-indigo-400', 'shadow-indigo-500/20');
+            if (key === 'propiedades') activeBtn.classList.add('border-emerald-400', 'shadow-emerald-500/20');
+            if (key === 'tfc') activeBtn.classList.add('border-rose-400', 'shadow-rose-500/20');
+
+            // Actualizar la información teórica en el visor de detalles
+            document.getElementById('topic-indicator').className = `w-3.5 h-3.5 rounded-full ${data.indicatorClass}`;
+            document.getElementById('topic-title').innerText = data.title;
+            document.getElementById('topic-desc').innerText = data.desc;
+
+            // Actualizar fórmulas matemáticas a través de KaTeX
+            const mathBox = document.getElementById('math-box');
+            mathBox.innerHTML = `$$${data.formula}$$`;
+            if (window.renderMathInElement) {
+                renderMathInElement(mathBox, { throwOnError: false });
+            }
+
+            // Actualizar lista ordenada de pasos con soporte KaTeX
+            const stepsContainer = document.getElementById('topic-steps');
+            stepsContainer.innerHTML = '';
+            data.steps.forEach(step => {
+                const div = document.createElement('div');
+                div.className = "flex items-start gap-3 border-b border-slate-900 pb-2.5 last:border-none last:pb-0";
+                div.innerHTML = `
+                    <span class="text-cyan-400 mt-0.5"><i class="fa-solid fa-square-check"></i></span>
+                    <span class="text-xs sm:text-sm text-slate-300">${step}</span>
+                `;
+                stepsContainer.appendChild(div);
+            });
+            if (window.renderMathInElement) {
+                renderMathInElement(stepsContainer, { throwOnError: false });
+            }
+
+            // Actualizar gráfica vectorial ilustrativa
+            document.getElementById('graphic-box').innerHTML = data.svg;
+
+            // Efecto scroll suave opcional al visor de información para pantallas pequeñas
+            const target = document.getElementById('details-section');
+            target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Inicializar mostrando la primera sección por defecto al cargar el sitio
+        window.addEventListener('DOMContentLoaded', () => {
+            showTopic('riemann');
+        });
+    </script>
+</body>
+</html>
